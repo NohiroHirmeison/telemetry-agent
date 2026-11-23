@@ -1,0 +1,4 @@
+telemetry-agent
+*.exe
+dist/
+vendor/

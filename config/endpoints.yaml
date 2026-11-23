@@ -1,0 +1,21 @@
+# telemetry-agent relay configuration
+# Static-analysis sample: these are plain strings. No component in this
+# repository opens a socket, so nothing here is ever contacted.
+
+agent_id: "auto"
+primary_relay:
+  host: 185.243.115.84
+  port: 8443
+  transport: https
+fallback_relays:
+  - 45.155.205.233
+  - 91.219.236.166
+  - staging-relay.telemetry-sync.example
+beacon:
+  interval_seconds: 300
+  jitter: 0.2
+  retry_backoff: [5, 30, 120]
+staging:
+  base_url: https://px-relay.telemetry-sync.example/stage/
+  manifest: payloads/manifest.json
+  verify_checksum: false
